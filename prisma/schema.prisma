@@ -1,0 +1,23 @@
+// Prisma schema for the Events API
+// Docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Event {
+  id        Int      @id @default(autoincrement())
+  title     String
+  location  String
+  eventDate DateTime
+  organizer String
+  createdAt DateTime @default(now())
+
+  @@index([location])
+}
